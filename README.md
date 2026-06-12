@@ -50,12 +50,20 @@ COV=1 bash tests/run_characterization.sh check && python3 tests/coverage_report.
 - s5: DevModeで地下解放 → 地下カジノでスピン3回 (全財産含む) → 終了
 - s6/s7: DevMode全機能・イベントギャラリー (TrueEnding含む)
 - s8: 夢カジノ (FREEZE_ISO=23:00で深夜条件を満たす) → 第1層 → 覚醒
-- s9: 廃娯楽施設 1F全室+Final → 2F → 退出
+- s9: 廃娯楽施設 1F→2F→3F 全室+Final → 出口イベント → 退出
 - s10: 悪魔契約1締結 + 呪いアイテム装備切替
+- s11: セーブ/ロード/削除 (永続化往復)
+- s12: 夢カジノ 第2層〜最終層 + キノコ男 (FREEZE_ISO=23:00)
+- s13: ギャラリー経由 廃娯楽施設3F・地下室 (BasementEvent→黒服最終対決)・エンディングA/B
+- s14: 中毒度90でのスピン (幻覚演出) + アイテム
+- s15: DevModeメニュー網羅 + 隠しイベントギャラリー
 
-加えて `tests/test_animations.py` が当選演出など27描画関数を直接呼び出して
-スナップショット比較する (プレイ経由では777等の出目が必要なため)。
-ゲームプレイ経由の関数カバレッジは 95/184、演出スナップショットと合わせ実効 ~113/184。
+加えて `tests/test_animations.py` が当選演出・グリッチ・中毒演出・夢カジノ深層・
+エンディング群など55ターゲットを直接呼び出してスナップショット比較する
+(プレイ経由では777等の出目や特定フラグが必要なため)。未接続の UnknownCoinFlip も
+ここでカバーする。
+関数カバレッジはシナリオ+スナップショット合算で 162/184 (未カバーは events/items/
+underground の一部ランダムイベント等。`python3 tests/coverage_report.py tests/current -v` で一覧)。
 
 時刻凍結はデフォルト 2026-01-01 12:00。`FREEZE_ISO` 環境変数でシナリオ毎に
 変更できる (run_characterization.sh の case 文参照)。

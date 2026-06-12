@@ -567,8 +567,9 @@ def policy():
         return emit("1", who)
 
     # Chapter1 / InnocentGemFound / AbandonedCasinoExitEvent 等
+    # (BasementDoorFound は [1]降りる の選択があるため下の専用ハンドラで処理)
     if fn in ("Chapter1_FirstConversation", "InnocentGemFound", "AbandonedCasinoExitEvent",
-              "BasementDoorFound", "EndingRouteA_Owner", "EndingRouteB_Bell",
+              "EndingRouteA_Owner", "EndingRouteB_Bell",
               "BuyExchangedMoney", "ShopHiddenPage"):
         return emit(".", who)
 
@@ -602,9 +603,17 @@ def policy():
     if fn == "AbandonedCasinoFloor2":
         seq = st.get("floor2_seq", None)
         if seq is None:
-            # 1=Room 2F_A, 0=exit
-            st["floor2_seq"] = ["1", "0"]
+            # 1〜4=各部屋, 5=最奥(Room2F_Final), 7=階段(GoToFloor3), 以降は "0"=exit
+            st["floor2_seq"] = ["1", "2", "3", "4", "5", "7"]
         action = st["floor2_seq"].pop(0) if st["floor2_seq"] else "0"
+        return emit(action, who)
+
+    if fn == "AbandonedCasinoFloor3":
+        seq = st.get("floor3_seq", None)
+        if seq is None:
+            # 1〜4=各部屋, 5=最奥(Room3F_Final), 7=出口(AbandonedCasinoExit), 以降は "0"=exit
+            st["floor3_seq"] = ["1", "2", "3", "4", "5", "7"]
+        action = st["floor3_seq"].pop(0) if st["floor3_seq"] else "0"
         return emit(action, who)
 
     if fn in ("Room1F_B", "Room1F_C", "Room1F_D"):

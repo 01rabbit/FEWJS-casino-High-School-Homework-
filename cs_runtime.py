@@ -161,6 +161,9 @@ class _Console:
         except OSError:
             return 24
     @property
+    def BufferHeight(self):
+        return 9001  # Windows コンソールの既定スクロールバッファ高 (近似)
+    @property
     def CursorLeft(self):
         return 0  # 追跡不可のため近似
 
